@@ -1,0 +1,1329 @@
+<artifact identifier="dca-quinua-dashboard" type="text/html" title="Dashboard DCA - Rendimiento de Quinua en Puno">
+    <!DOCTYPE html>
+    <html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description"
+            content="Dashboard Interactivo - Diseño Completamente al Azar - Rendimiento de Quinua en Puno">
+        <meta name="author" content="Dashboard DCA Quinua">
+        <title>Diseño Completamente al Azar - Rendimiento de Quinua en Puno</title>
+        <!-- Bootstrap 5.3 -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+        <!-- Font Awesome -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+        <!-- Google Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+            rel="stylesheet">
+
+        <!-- Plotly.js -->
+        <script src="https://cdn.plot.ly/plotly-2.26.0.min.js"></script>
+
+        <!-- jStat -->
+        <script src="https://cdn.jsdelivr.net/npm/jstat@latest/dist/jstat.min.js"></script>
+
+        <!-- CSS Personalizado -->
+        <link rel="stylesheet" href="css/styles.css">
+        <link rel="stylesheet" href="css/animations.css">
+        <link rel="stylesheet" href="css/responsive.css">
+    </head>
+
+    <body>
+        <!-- Loader -->
+        <div class="loader-wrapper" id="loader">
+            <div class="loader-content">
+                <div class="quinoa-loader">
+                    <i class="fas fa-seedling fa-4x text-white pulse"></i>
+                </div>
+                <h3 class="text-white mt-3">Cargando Dashboard</h3>
+                <p class="text-white-50">Preparando análisis estadístico...</p>
+                <div class="loading-bar">
+                    <div class="loading-progress" id="loadingProgress"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navegación -->
+        <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
+            <div class="container">
+                <a class="navbar-brand" href="#hero">
+                    <span class="brand-icon"><i class="fas fa-seedling"></i></span>
+                    <span class="brand-text">DCA Quinua Puno</span>
+                    <span class="badge bg-gradient-primary ms-2">v2.0</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="#context"><i
+                                    class="fas fa-info-circle me-1"></i>Contexto</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#theory"><i
+                                    class="fas fa-book me-1"></i>Teoría</a>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="#models"><i
+                                    class="fas fa-project-diagram me-1"></i>Modelos</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#data"><i
+                                    class="fas fa-database me-1"></i>Datos</a>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="#analysis"><i
+                                    class="fas fa-chart-line me-1"></i>Análisis</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#visualization"><i
+                                    class="fas fa-chart-bar me-1"></i>Visualización</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#conclusions">Conclusiones</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="hero-background"></div>
+            <div class="hero-overlay"></div>
+            <div class="animated-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+                <div class="shape shape-4"></div>
+            </div>
+            <div class="container">
+                <div class="hero-content text-white">
+                    <div class="hero-badge animate-fadeInDown">
+                        <i class="fas fa-flask me-2"></i> Estudiante: Laura Livise Yeferson Dariun
+                    </div>
+                    <h1 class="hero-title text-white animate-fadeInUp">
+                        Diseño Completamente al Azar
+                    </h1>
+                    <h2 class="hero-subtitle text-white animate-fadeInUp delay-1">
+                        Análisis del Rendimiento de Quinua
+                    </h2>
+                    <p class="hero-description text-white animate-fadeInUp delay-2">
+                        Región de Puno, Perú - Altiplano Andino
+                    </p>
+                    <div class="hero-stats animate-fadeInUp delay-3">
+                        <div class="stat-item">
+                            <div class="stat-number">6</div>
+                            <div class="stat-label">Modelos DCA</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">2-3</div>
+                            <div class="stat-label">Factores</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">60+</div>
+                            <div class="stat-label">Observaciones</div>
+                        </div>
+                    </div>
+                    <div class="hero-buttons mt-5 animate-fadeInUp delay-4">
+                        <a href="#context" class="btn btn-hero-primary btn-lg pulse-button">
+                            <i class="fas fa-play-circle me-2"></i> Comenzar Análisis
+                        </a>
+                        <a href="#theory" class="btn btn-hero-outline btn-lg">
+                            <i class="fas fa-book me-2"></i> Ver Teoría
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <div class="mouse">
+                    <div class="wheel"></div>
+                </div>
+                <p class="text-white-50 mt-2">Scroll para explorar</p>
+            </div>
+        </section>
+
+        <!-- Context Section -->
+        <section id="context" class="context-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-badge">Introducción</span>
+                    <h2 class="gradient-text">Contexto del Caso de Estudio</h2>
+                    <div class="divider"></div>
+                    <p class="lead text-secondary">Análisis estadístico del rendimiento de quinua en el Altiplano Puneño
+                    </p>
+                </div>
+
+                <div class="row g-4">
+                    <!-- Card 1: Problemática -->
+                    <div class="col-lg-4">
+                        <div class="context-card card-hover-effect animate-fadeInUp">
+                            <div class="context-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <h3>Problemática</h3>
+                            <p class="text-secondary">
+                                La quinua es un cultivo ancestral fundamental en la región de Puno. Sin embargo, existe
+                                gran variabilidad en su rendimiento debido a múltiples factores agronómicos, lo que
+                                afecta la productividad y sostenibilidad de los agricultores altiplánicos.
+                            </p>
+                            <ul class="problem-list">
+                                <li><i class="fas fa-check-circle text-primary me-2"></i>Variabilidad climática extrema
+                                </li>
+                                <li><i class="fas fa-check-circle text-primary me-2"></i>Diferentes variedades de quinua
+                                </li>
+                                <li><i class="fas fa-check-circle text-primary me-2"></i>Técnicas de fertilización
+                                    variables</li>
+                                <li><i class="fas fa-check-circle text-primary me-2"></i>Densidades de siembra diversas
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Justificación -->
+                    <div class="col-lg-4">
+                        <div class="context-card card-hover-effect animate-fadeInUp delay-1">
+                            <div class="context-icon"
+                                style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <h3>Justificación</h3>
+                            <p class="text-secondary">
+                                Este estudio busca identificar las combinaciones óptimas de factores agronómicos que
+                                maximicen el rendimiento de quinua mediante diseños experimentales rigurosos y análisis
+                                estadístico avanzado.
+                            </p>
+                            <div class="context-stats">
+                                <div class="stat-item">
+                                    <span class="stat-value">3800+</span>
+                                    <span class="stat-label">Altitud (msnm)</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-value">65%</span>
+                                    <span class="stat-label">Producción Nacional</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Objetivos -->
+                    <div class="col-lg-4">
+                        <div class="context-card card-hover-effect animate-fadeInUp delay-2">
+                            <div class="context-icon"
+                                style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                                <i class="fas fa-bullseye"></i>
+                            </div>
+                            <h3>Objetivos</h3>
+                            <div class="objectives-card mt-3">
+                                <div class="row g-3">
+                                    <div class="col-12">
+                                        <div class="objective-item">
+                                            <div class="objective-number">1</div>
+                                            <p class="mb-0">Evaluar el efecto de diferentes factores en el rendimiento
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="objective-item">
+                                            <div class="objective-number">2</div>
+                                            <p class="mb-0">Determinar interacciones significativas entre factores</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="objective-item">
+                                            <div class="objective-number">3</div>
+                                            <p class="mb-0">Identificar el mejor tratamiento mediante ANOVA</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Imagen Banner -->
+                <div class="row mt-5">
+                    <div class="col-12">
+                        <div class="image-banner animate-fadeInUp delay-3">
+                            <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=1200&h=400&fit=crop"
+                                alt="Cultivo de Quinua en Puno" class="w-100">
+                            <div class="image-overlay">
+                                <h4 class="mb-2"><i class="fas fa-map-marker-alt me-2"></i>Región Puno - Altiplano
+                                    Andino</h4>
+                                <p class="mb-0">Principal productor de quinua del Perú y el mundo</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Theory Section -->
+        <section id="theory" class="theory-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-badge">Fundamentos</span>
+                    <h2 class="gradient-text">Marco Teórico</h2>
+                    <div class="divider"></div>
+                    <p class="lead text-secondary">Conceptos fundamentales del Diseño Completamente al Azar</p>
+                </div>
+
+                <!-- DCA Concept -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="theory-card animate-fadeInUp">
+                            <h3 class="mb-4"><i class="fas fa-book-open text-primary me-2"></i>¿Qué es el Diseño
+                                Completamente al Azar (DCA)?</h3>
+                            <div class="theory-content">
+                                <p class="lead">
+                                    El <strong>Diseño Completamente al Azar (DCA)</strong> es uno de los diseños
+                                    experimentales más simples y fundamentales en estadística. En este diseño, las
+                                    unidades experimentales se asignan aleatoriamente a los tratamientos, asegurando que
+                                    cada unidad tenga la misma probabilidad de recibir cualquier tratamiento.
+                                </p>
+                                <div class="row mt-4">
+                                    <div class="col-md-6">
+                                        <h5 class="text-primary"><i class="fas fa-check-double me-2"></i>Características
+                                            Principales:</h5>
+                                        <ul class="feature-list">
+                                            <li><i class="fas fa-arrow-right text-primary me-2"></i>Asignación aleatoria
+                                                de tratamientos</li>
+                                            <li><i class="fas fa-arrow-right text-primary me-2"></i>Control total del
+                                                experimentador</li>
+                                            <li><i class="fas fa-arrow-right text-primary me-2"></i>Unidades
+                                                experimentales homogéneas</li>
+                                            <li><i class="fas fa-arrow-right text-primary me-2"></i>Análisis mediante
+                                                ANOVA</li>
+                                            <li><i class="fas fa-arrow-right text-primary me-2"></i>Aplicable a
+                                                múltiples factores</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h5 class="text-primary"><i class="fas fa-star me-2"></i>Ventajas:</h5>
+                                        <ul class="feature-list">
+                                            <li><i class="fas fa-plus-circle text-success me-2"></i>Diseño simple y
+                                                flexible</li>
+                                            <li><i class="fas fa-plus-circle text-success me-2"></i>Análisis estadístico
+                                                sencillo</li>
+                                            <li><i class="fas fa-plus-circle text-success me-2"></i>Grados de libertad
+                                                máximos para error</li>
+                                            <li><i class="fas fa-plus-circle text-success me-2"></i>Permite cualquier
+                                                número de tratamientos</li>
+                                            <li><i class="fas fa-plus-circle text-success me-2"></i>Réplicas desiguales
+                                                posibles</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Design Types -->
+                <div class="row mt-5">
+                    <div class="col-12 text-center mb-4">
+                        <h3 class="gradient-text">Tipos de Diseño Factorial</h3>
+                        <p class="text-secondary">Selecciona el tipo de diseño según el número de factores</p>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="design-type-card animate-fadeInUp">
+                            <div class="design-icon bifactorial">
+                                <i class="fas fa-layer-group"></i>
+                            </div>
+                            <h4>Diseño Bifactorial</h4>
+                            <p class="text-secondary">Estudia simultáneamente el efecto de <strong>dos factores</strong>
+                                y su posible interacción sobre la variable respuesta.</p>
+
+                            <div class="design-formula">
+                                <h6 class="text-primary mb-3">Modelo General:</h6>
+                                <p class="text-center mb-0"><strong>y<sub>ijk</sub> = μ + α<sub>i</sub> + β<sub>j</sub>
+                                        + (αβ)<sub>ij</sub> + ε<sub>ijk</sub></strong></p>
+                            </div>
+
+                            <div class="design-explanation">
+                                <h6 class="text-primary mb-2">Donde:</h6>
+                                <ul>
+                                    <li><code>y<sub>ijk</sub></code> = Observación del tratamiento i,j en la réplica k
+                                    </li>
+                                    <li><code>μ</code> = Media general</li>
+                                    <li><code>α<sub>i</sub></code> = Efecto del factor A (nivel i)</li>
+                                    <li><code>β<sub>j</sub></code> = Efecto del factor B (nivel j)</li>
+                                    <li><code>(αβ)<sub>ij</sub></code> = Interacción entre factores A y B</li>
+                                    <li><code>ε<sub>ijk</sub></code> = Error experimental</li>
+                                </ul>
+                            </div>
+
+                            <div class="example-box mt-3">
+                                <strong>Ejemplo:</strong> Factor A = Variedad de Quinua (3 niveles), Factor B =
+                                Fertilización (2 niveles)
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="design-type-card animate-fadeInUp delay-1">
+                            <div class="design-icon trifactorial">
+                                <i class="fas fa-cubes"></i>
+                            </div>
+                            <h4>Diseño Trifactorial</h4>
+                            <p class="text-secondary">Analiza el efecto de <strong>tres factores</strong>
+                                simultáneamente, incluyendo todas las posibles interacciones.</p>
+
+                            <div class="design-formula">
+                                <h6 class="text-primary mb-3">Modelo General:</h6>
+                                <p class="text-center mb-0" style="font-size: 0.9rem;"><strong>y<sub>ijkl</sub> = μ +
+                                        α<sub>i</sub> + β<sub>j</sub> + γ<sub>k</sub> + (αβ)<sub>ij</sub> +
+                                        (αγ)<sub>ik</sub> + (βγ)<sub>jk</sub> + (αβγ)<sub>ijk</sub> +
+                                        ε<sub>ijkl</sub></strong></p>
+                            </div>
+
+                            <div class="design-explanation">
+                                <h6 class="text-primary mb-2">Donde:</h6>
+                                <ul>
+                                    <li><code>y<sub>ijkl</sub></code> = Observación del tratamiento i,j,k en la réplica
+                                        l</li>
+                                    <li><code>γ<sub>k</sub></code> = Efecto del factor C (nivel k)</li>
+                                    <li><code>(αβ)<sub>ij</sub></code> = Interacción A×B</li>
+                                    <li><code>(αγ)<sub>ik</sub></code> = Interacción A×C</li>
+                                    <li><code>(βγ)<sub>jk</sub></code> = Interacción B×C</li>
+                                    <li><code>(αβγ)<sub>ijk</sub></code> = Interacción triple A×B×C</li>
+                                </ul>
+                            </div>
+
+                            <div class="example-box mt-3">
+                                <strong>Ejemplo:</strong> Factor A = Variedad (3), Factor B = Fertilización (2), Factor
+                                C = Densidad de Siembra (2)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ANOVA Concepts -->
+                <div class="row mt-5">
+                    <div class="col-12">
+                        <div class="anova-concepts-card animate-fadeInUp">
+                            <h3 class="text-center mb-4"><i class="fas fa-calculator text-primary me-2"></i>Conceptos
+                                Fundamentales de ANOVA</h3>
+
+                            <div class="row g-4">
+                                <div class="col-md-4">
+                                    <div class="concept-card">
+                                        <div class="concept-icon">
+                                            <i class="fas fa-chart-line"></i>
+                                        </div>
+                                        <h5 class="text-center mb-3">Suma de Cuadrados</h5>
+                                        <p class="text-secondary text-center">Mide la variabilidad total de los datos y
+                                            su descomposición en fuentes de variación.</p>
+                                        <div class="formula-box">
+                                            <strong>SCT = SCA + SCE</strong>
+                                        </div>
+                                        <ul class="mt-3" style="font-size: 0.9rem;">
+                                            <li><strong>SCT:</strong> Total</li>
+                                            <li><strong>SCA:</strong> Tratamientos</li>
+                                            <li><strong>SCE:</strong> Error</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="concept-card">
+                                        <div class="concept-icon"
+                                            style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
+                                            <i class="fas fa-divide"></i>
+                                        </div>
+                                        <h5 class="text-center mb-3">Grados de Libertad</h5>
+                                        <p class="text-secondary text-center">Número de valores independientes que
+                                            pueden variar en el cálculo de un estadístico.</p>
+                                        <div class="formula-box">
+                                            <strong>gl<sub>Total</sub> = N - 1</strong><br>
+                                            <strong>gl<sub>Trat</sub> = t - 1</strong><br>
+                                            <strong>gl<sub>Error</sub> = N - t</strong>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="concept-card">
+                                        <div class="concept-icon"
+                                            style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                                            <i class="fas fa-square-root-alt"></i>
+                                        </div>
+                                        <h5 class="text-center mb-3">Cuadrados Medios</h5>
+                                        <p class="text-secondary text-center">Promedio de la suma de cuadrados, obtenido
+                                            al dividir por sus grados de libertad.</p>
+                                        <div class="formula-box">
+                                            <strong>CM = SC / gl</strong>
+                                        </div>
+                                        <p class="text-center mt-3 mb-0" style="font-size: 0.85rem;">Base para el
+                                            cálculo del estadístico F</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- F-Statistic -->
+                            <div class="row mt-4">
+                                <div class="col-12">
+                                    <div class="f-statistic-box">
+                                        <h5 class="text-primary text-center mb-4"><i
+                                                class="fas fa-flask me-2"></i>Estadístico F de Fisher</h5>
+                                        <p class="text-center">El estadístico F compara la variabilidad entre grupos con
+                                            la variabilidad dentro de los grupos:</p>
+                                        <div class="formula-box-large">
+                                            <strong>F = CM<sub>Tratamientos</sub> / CM<sub>Error</sub></strong>
+                                        </div>
+                                        <div class="row mt-4">
+                                            <div class="col-md-6">
+                                                <div class="alert alert-info">
+                                                    <strong><i class="fas fa-info-circle me-2"></i>Si F >
+                                                        F<sub>crítico</sub>:</strong> Rechazamos H₀. Existen diferencias
+                                                    significativas entre tratamientos.
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="alert alert-secondary">
+                                                    <strong><i class="fas fa-check-circle me-2"></i>Si F ≤
+                                                        F<sub>crítico</sub>:</strong> No rechazamos H₀. No hay evidencia
+                                                    de diferencias significativas.
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Models Section -->
+        <section id="models" class="models-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-badge">Modelos Estadísticos</span>
+                    <h2 class="gradient-text">Selección del Modelo DCA</h2>
+                    <div class="divider"></div>
+                    <p class="lead text-secondary">Elige primero el tipo de diseño y luego el modelo específico</p>
+                </div>
+
+                <!-- Design Type Selection -->
+                <div class="row mb-5">
+                    <div class="col-12">
+                        <div class="selector-card animate-fadeInUp">
+                            <h4 class="text-center mb-4"><i class="fas fa-tasks text-primary me-2"></i>Paso 1:
+                                Selecciona el Tipo de Diseño</h4>
+                            <div class="btn-group w-100" role="group" id="designTypeSelector">
+                                <input type="radio" class="btn-check" name="designType" id="bifactorial"
+                                    value="bifactorial">
+                                <label class="btn btn-outline-primary btn-lg" for="bifactorial">
+                                    <i class="fas fa-layer-group fa-2x d-block mb-2"></i>
+                                    <strong>Bifactorial</strong>
+                                    <small class="d-block">2 Factores</small>
+                                </label>
+
+                                <input type="radio" class="btn-check" name="designType" id="trifactorial"
+                                    value="trifactorial">
+                                <label class="btn btn-outline-primary btn-lg" for="trifactorial">
+                                    <i class="fas fa-cubes fa-2x d-block mb-2"></i>
+                                    <strong>Trifactorial</strong>
+                                    <small class="d-block">3 Factores</small>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Models Grid -->
+                <div id="modelsContainer" style="display: none;">
+                    <h4 class="text-center mb-4 animate-fadeInUp"><i class="fas fa-cogs text-primary me-2"></i>Paso 2:
+                        Selecciona el Modelo Específico</h4>
+                    <div class="row g-4" id="modelsGrid">
+                        <!-- Models will be dynamically inserted here -->
+                    </div>
+                </div>
+
+                <!-- Selected Model Display -->
+                <div class="row mt-5" id="selectedModelDisplay" style="display: none;">
+                    <div class="col-12">
+                        <div class="selected-model-display animate-fadeInUp">
+                            <h3 class="text-center mb-4">
+                                <i class="fas fa-check-circle text-success me-2"></i>
+                                Modelo Seleccionado
+                            </h3>
+                            <div id="selectedModelContent">
+                                <!-- Selected model details will be shown here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formula Display -->
+                <div class="row mt-5" id="formulaDisplay" style="display: none;">
+                    <div class="col-12">
+                        <div class="formula-display-card animate-fadeInUp">
+                            <h3 class="text-center mb-4">
+                                <i class="fas fa-function text-primary me-2"></i>
+                                Fórmula del Modelo
+                            </h3>
+                            <div id="formulaContent">
+                                <!-- Formula will be displayed here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Data Section -->
+        <section id="data" class="data-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-badge">Datos Experimentales</span>
+                    <h2 class="gradient-text">Información del Experimento</h2>
+                    <div class="divider"></div>
+                    <p class="lead text-secondary">Datos generados del rendimiento de quinua en Puno</p>
+                </div>
+
+                <!-- Data Info Cards -->
+                <div class="row g-4 mb-5">
+                    <div class="col-md-4">
+                        <div class="data-info-card animate-fadeInUp">
+                            <div class="data-icon">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <h3 id="totalObservations">0</h3>
+                            <p>Observaciones Totales</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="data-info-card animate-fadeInUp delay-1">
+                            <div class="data-icon"
+                                style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
+                                <i class="fas fa-flask"></i>
+                            </div>
+                            <h3 id="totalTreatments">0</h3>
+                            <p>Tratamientos</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="data-info-card animate-fadeInUp delay-2">
+                            <div class="data-icon"
+                                style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                                <i class="fas fa-redo"></i>
+                            </div>
+                            <h3 id="totalReplications">0</h3>
+                            <p>Repeticiones</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Factors Description -->
+                <div class="row mb-5" id="factorsDescription">
+                    <div class="col-12">
+                        <div class="factors-description-card animate-fadeInUp">
+                            <h3 class="text-center mb-4"><i class="fas fa-seedling text-primary me-2"></i>Descripción de
+                                los Factores</h3>
+                            <div class="row g-4" id="factorsGrid">
+                                <!-- Factors will be dynamically inserted -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Controls -->
+                <div class="data-controls mb-4 animate-fadeInUp">
+                    <button class="btn btn-primary btn-lg" id="generateDataBtn">
+                        <i class="fas fa-random me-2"></i>Generar Datos
+                    </button>
+                    <button class="btn btn-success btn-lg" id="viewDataBtn" disabled>
+                        <i class="fas fa-table me-2"></i>Ver Tabla de Datos
+                    </button>
+                    <button class="btn btn-info btn-lg" id="viewStatsBtn" disabled>
+                        <i class="fas fa-chart-bar me-2"></i>Ver Estadísticas
+                    </button>
+                </div>
+
+                <!-- Data Table -->
+                <div class="data-table-container" id="dataTableContainer" style="display: none;">
+                    <div class="table-header">
+                        <h4><i class="fas fa-table me-2"></i>Datos del Experimento</h4>
+                        <div class="table-actions">
+                            <button class="btn btn-sm btn-light" id="exportCSV">
+                                <i class="fas fa-download me-1"></i>CSV
+                            </button>
+                        </div>
+                    </div>
+                    <div id="data-table-wrapper">
+                        <table class="table table-hover" id="dataTable">
+                            <thead>
+                                <tr id="dataTableHeader">
+                                    <!-- Headers will be dynamically inserted -->
+                                </tr>
+                            </thead>
+                            <tbody id="dataTableBody">
+                                <!-- Data rows will be dynamically inserted -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Statistics -->
+                <div class="row mt-5" id="statisticsContainer" style="display: none;">
+                    <div class="col-12">
+                        <h3 class="text-center mb-4"><i class="fas fa-chart-line text-primary me-2"></i>Estadísticas
+                            Descriptivas</h3>
+                        <div class="stats-grid" id="statsGrid">
+                            <!-- Statistics cards will be dynamically inserted -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analysis Section -->
+        <section id="analysis" class="analysis-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-badge">Análisis Estadístico</span>
+                    <h2 class="gradient-text">Análisis ANOVA</h2>
+                    <div class="divider"></div>
+                    <p class="lead text-secondary">Análisis de varianza paso a paso</p>
+                </div>
+
+                <!-- Progress Indicator -->
+                <div class="row mb-5">
+                    <div class="col-12">
+                        <div class="analysis-progress-card animate-fadeInUp">
+                            <h4 class="text-center mb-4"><i class="fas fa-tasks text-primary me-2"></i>Proceso de
+                                Análisis</h4>
+                            <div class="process-timeline">
+                                <div class="timeline-step" id="step1">
+                                    <div class="step-number">1</div>
+                                    <div class="step-content">
+                                        <h5>Hipótesis</h5>
+                                        <p>Planteamiento</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-step" id="step2">
+                                    <div class="step-number">2</div>
+                                    <div class="step-content">
+                                        <h5>Nivel α</h5>
+                                        <p>Significancia</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-step" id="step3">
+                                    <div class="step-number">3</div>
+                                    <div class="step-content">
+                                        <h5>Cálculos</h5>
+                                        <p>Sumas de cuadrados</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-step" id="step4">
+                                    <div class="step-number">4</div>
+                                    <div class="step-content">
+                                        <h5>ANOVA</h5>
+                                        <p>Tabla de análisis</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-step" id="step5">
+                                    <div class="step-number">5</div>
+                                    <div class="step-content">
+                                        <h5>Decisión</h5>
+                                        <p>Conclusión</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hypothesis -->
+                <div class="row g-4 mb-5">
+                    <div class="col-lg-6">
+                        <div class="hypothesis-card null-hypothesis animate-fadeInUp">
+                            <div class="hypothesis-header">
+                                <div class="hypothesis-icon">
+                                    <i class="fas fa-equals"></i>
+                                </div>
+                                <h4>Hipótesis Nula (H₀)</h4>
+                            </div>
+                            <div class="hypothesis-content">
+                                <div class="hypothesis-formula">
+                                    <p class="math-formula" id="nullHypothesis">H₀: μ₁ = μ₂ = ... = μₖ</p>
+                                </div>
+                                <div class="hypothesis-explanation">
+                                    <p><strong>Significa que:</strong> No existen diferencias significativas entre las
+                                        medias de los tratamientos. Todos los tratamientos tienen el mismo efecto sobre
+                                        el rendimiento de quinua.</p>
+                                </div>
+                                <div class="hypothesis-implications">
+                                    <h6><i class="fas fa-lightbulb me-2"></i>Implicaciones:</h6>
+                                    <ul>
+                                        <li>Los factores estudiados no influyen en el rendimiento</li>
+                                        <li>La variación observada se debe al azar</li>
+                                        <li>No hay tratamiento superior a otro</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="hypothesis-card alt-hypothesis animate-fadeInUp delay-1">
+                            <div class="hypothesis-header">
+                                <div class="hypothesis-icon">
+                                    <i class="fas fa-not-equal"></i>
+                                </div>
+                                <h4>Hipótesis Alternativa (H₁)</h4>
+                            </div>
+                            <div class="hypothesis-content">
+                                <div class="hypothesis-formula">
+                                    <p class="math-formula" id="altHypothesis">H₁: Al menos una μᵢ ≠ μⱼ</p>
+                                </div>
+                                <div class="hypothesis-explanation">
+                                    <p><strong>Significa que:</strong> Al menos un tratamiento produce un rendimiento
+                                        significativamente diferente. Los factores estudiados sí tienen efecto sobre el
+                                        rendimiento de quinua.</p>
+                                </div>
+                                <div class="hypothesis-implications">
+                                    <h6><i class="fas fa-lightbulb me-2"></i>Implicaciones:</h6>
+                                    <ul>
+                                        <li>Existe al menos un tratamiento con efecto diferente</li>
+                                        <li>Los factores influyen significativamente</li>
+                                        <li>Se puede identificar el mejor tratamiento</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Significance Level -->
+                <div class="row mb-5">
+                    <div class="col-12">
+                        <div class="significance-card animate-fadeInUp">
+                            <h3 class="mb-4"><i class="fas fa-percent text-primary me-2"></i>Nivel de Significancia (α)
+                            </h3>
+                            <div class="row align-items-center">
+                                <div class="col-md-6">
+                                    <div class="alpha-selector">
+                                        <label for="alphaLevel" class="form-label">Selecciona el nivel de
+                                            significancia:</label>
+                                        <select class="form-select form-select-lg" id="alphaLevel">
+                                            <option value="0.10">α = 0.10 (10%) - Menos estricto</option>
+                                            <option value="0.05" selected>α = 0.05 (5%) - Estándar</option>
+                                            <option value="0.01">α = 0.01 (1%) - Muy estricto</option>
+                                        </select>
+                                    </div>
+                                    <div class="alpha-explanation mt-4">
+                                        <h6 class="text-primary mb-3">¿Qué significa α?</h6>
+                                        <p>El nivel de significancia (α) representa la probabilidad de cometer un
+                                            <strong>Error Tipo I</strong>, es decir, rechazar la hipótesis nula cuando
+                                            en realidad es verdadera.
+                                        </p>
+                                        <ul class="mt-3">
+                                            <li><strong>α = 0.05:</strong> 5% de probabilidad de error, 95% de confianza
+                                            </li>
+                                            <li><strong>Nivel de Confianza:</strong> 1 - α = <span
+                                                    id="confidenceLevel">0.95</span></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6 class="text-center mb-3">Nivel de Confianza</h6>
+                                    <div class="confidence-bar">
+                                        <div class="confidence-fill" id="confidenceFill" style="width: 95%;">
+                                            95%
+                                        </div>
+                                    </div>
+                                    <div class="alert alert-info mt-4">
+                                        <i class="fas fa-info-circle me-2"></i>
+                                        <strong>Criterio de Decisión:</strong>
+                                        <p class="mb-0 mt-2">Si el valor p < α, rechazamos H₀ y concluimos que existen
+                                                diferencias significativas entre tratamientos.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calculations -->
+                <div class="row mb-5">
+                    <div class="col-12">
+                        <div class="calculations-card animate-fadeInUp">
+                            <h3 class="mb-4 text-center"><i class="fas fa-calculator text-primary me-2"></i>Cálculos
+                                Paso a Paso</h3>
+                            <button class="btn btn-primary btn-lg d-block mx-auto mb-4" id="calculateBtn" disabled>
+                                <i class="fas fa-play-circle me-2"></i>Realizar Cálculos ANOVA
+                            </button>
+                            <div id="calculationsContent" style="display: none;">
+                                <!-- Calculations will be displayed here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ANOVA Table -->
+                <div class="row mb-5" id="anovaTableSection" style="display: none;">
+                    <div class="col-12">
+                        <div class="anova-table-card animate-fadeInUp">
+                            <h3 class="text-center mb-4"><i class="fas fa-table text-primary me-2"></i>Tabla ANOVA</h3>
+                            <div class="anova-table-wrapper">
+                                <table class="table anova-table" id="anovaTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Fuente de Variación</th>
+                                            <th>SC (Suma de Cuadrados)</th>
+                                            <th>gl (Grados de Libertad)</th>
+                                            <th>CM (Cuadrado Medio)</th>
+                                            <th>F calculado</th>
+                                            <th>F crítico</th>
+                                            <th>Valor p</th>
+                                            <th>Decisión</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="anovaTableBody">
+                                        <!-- ANOVA results will be inserted here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Decision -->
+                <div class="row" id="decisionSection" style="display: none;">
+                    <div class="col-12">
+                        <div class="decision-card animate-fadeInUp" id="decisionCard">
+                            <div class="decision-icon" id="decisionIcon">
+                                <i class="fas fa-question"></i>
+                            </div>
+                            <h2 class="decision-title" id="decisionTitle">Decisión Estadística</h2>
+                            <p class="decision-explanation" id="decisionExplanation"></p>
+                            <div class="decision-details" id="decisionDetails">
+                                <!-- Decision details will be inserted here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Visualization Section -->
+        <section id="visualization" class="visualization-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-badge">Gráficos</span>
+                    <h2 class="gradient-text">Visualización de Resultados</h2>
+                    <div class="divider"></div>
+                    <p class="lead text-secondary">Gráficos interactivos del análisis estadístico</p>
+                </div>
+
+                <!-- Chart Type Selector -->
+                <div class="chart-selector animate-fadeInUp" id="chartSelector" style="display: none;">
+                    <button class="btn-chart-type active" data-chart="boxplot">
+                        <i class="fas fa-box"></i>
+                        <span>Box Plot</span>
+                    </button>
+                    <button class="btn-chart-type" data-chart="means">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Gráfico de Medias</span>
+                    </button>
+                    <button class="btn-chart-type" data-chart="scatter">
+                        <i class="fas fa-chart-scatter"></i>
+                        <span>Dispersión</span>
+                    </button>
+                    <button class="btn-chart-type" data-chart="interaction">
+                        <i class="fas fa-project-diagram"></i>
+                        <span>Interacción</span>
+                    </button>
+                    <button class="btn-chart-type" data-chart="residuals">
+                        <i class="fas fa-wave-square"></i>
+                        <span>Residuales</span>
+                    </button>
+                </div>
+
+                <!-- Charts Container -->
+                <div class="charts-wrapper mt-4" id="chartsWrapper" style="display: none;">
+                    <div class="chart-panel active" id="boxplotPanel">
+                        <div class="chart-container">
+                            <div id="boxplotChart" class="plotly-chart"></div>
+                        </div>
+                    </div>
+                    <div class="chart-panel" id="meansPanel">
+                        <div class="chart-container">
+                            <div id="meansChart" class="plotly-chart"></div>
+                        </div>
+                    </div>
+                    <div class="chart-panel" id="scatterPanel">
+                        <div class="chart-container">
+                            <div id="scatterChart" class="plotly-chart"></div>
+                        </div>
+                    </div>
+                    <div class="chart-panel" id="interactionPanel">
+                        <div class="chart-container">
+                            <div id="interactionChart" class="plotly-chart"></div>
+                        </div>
+                    </div>
+                    <div class="chart-panel" id="residualsPanel">
+                        <div class="chart-container">
+                            <div id="residualsChart" class="plotly-chart"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chart Descriptions -->
+                <div class="row mt-4" id="chartDescriptions" style="display: none;">
+                    <div class="col-12">
+                        <div class="chart-description-card animate-fadeInUp">
+                            <h5><i class="fas fa-info-circle text-primary me-2"></i>Interpretación del Gráfico</h5>
+                            <p id="chartDescription"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comparison Section -->
+        <section id="comparison" class="comparison-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-badge">Comparación</span>
+                    <h2 class="gradient-text">Comparación de Modelos</h2>
+                    <div class="divider"></div>
+                    <p class="lead text-secondary">Evaluación y selección del mejor modelo</p>
+                </div>
+
+                <!-- Comparison Table -->
+                <div class="row mb-5" id="comparisonTableSection" style="display: none;">
+                    <div class="col-12">
+                        <div class="comparison-table-card animate-fadeInUp">
+                            <h3 class="text-center mb-4"><i class="fas fa-balance-scale text-primary me-2"></i>Tabla
+                                Comparativa de Modelos</h3>
+                            <div class="table-responsive">
+                                <table class="table comparison-table" id="comparisonTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Criterio</th>
+                                            <th>Modelo 1</th>
+                                            <th>Modelo 2</th>
+                                            <th>Modelo 3</th>
+                                            <th>Modelo 4</th>
+                                            <th>Modelo 5</th>
+                                            <th>Modelo 6</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="comparisonTableBody">
+                                        <!-- Comparison data will be inserted here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Best Model -->
+                <div class="row" id="bestModelSection" style="display: none;">
+                    <div class="col-12">
+                        <div class="best-model-card animate-fadeInUp">
+                            <span class="best-model-badge">
+                                <i class="fas fa-trophy me-2"></i>Modelo Recomendado
+                            </span>
+                            <div class="best-model-icon">
+                                <i class="fas fa-award"></i>
+                            </div>
+                            <h2 id="bestModelName" class="mb-3">Modelo Óptimo</h2>
+                            <p class="lead" id="bestModelDescription"></p>
+                            <div class="row mt-4" id="bestModelMetrics">
+                                <!-- Best model metrics will be inserted here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Selection Criteria -->
+                <div class="row mt-5">
+                    <div class="col-12">
+                        <div class="criteria-card animate-fadeInUp">
+                            <h3 class="text-center mb-4"><i
+                                    class="fas fa-clipboard-check text-primary me-2"></i>Criterios de Selección</h3>
+                            <div class="row g-4">
+                                <div class="col-md-3">
+                                    <div class="criterion-item">
+                                        <div class="criterion-icon">
+                                            <i class="fas fa-percentage"></i>
+                                        </div>
+                                        <h5>R² Ajustado</h5>
+                                        <p>Proporción de variabilidad explicada por el modelo, ajustada por el número de
+                                            parámetros.</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="criterion-item">
+                                        <div class="criterion-icon"
+                                            style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
+                                            <i class="fas fa-chart-line"></i>
+                                        </div>
+                                        <h5>CV (%)</h5>
+                                        <p>Coeficiente de variación. Menor CV indica mayor precisión experimental.</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="criterion-item">
+                                        <div class="criterion-icon"
+                                            style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                                            <i class="fas fa-project-diagram"></i>
+                                        </div>
+                                        <h5>Complejidad</h5>
+                                        <p>Balance entre capacidad explicativa y simplicidad del modelo.</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="criterion-item">
+                                        <div class="criterion-icon"
+                                            style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                                            <i class="fas fa-check-double"></i>
+                                        </div>
+                                        <h5>Aplicabilidad</h5>
+                                        <p>Facilidad de implementación y interpretación práctica de resultados.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interpretation Section -->
+        <section id="interpretation" class="interpretation-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-badge">Resultados</span>
+                    <h2 class="gradient-text">Interpretación de Resultados</h2>
+                    <div class="divider"></div>
+                    <p class="lead text-secondary">Análisis detallado de los hallazgos</p>
+                </div>
+
+                <div class="row g-4" id="interpretationContent" style="display: none;">
+                    <!-- Interpretation cards will be dynamically inserted -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Conclusions Section -->
+        <section id="conclusions" class="conclusions-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-badge">Resumen Final</span>
+                    <h2 class="gradient-text">Conclusiones y Recomendaciones</h2>
+                    <div class="divider"></div>
+                    <p class="lead text-secondary">Hallazgos principales y sugerencias prácticas</p>
+                </div>
+
+                <!-- Executive Summary -->
+                <div class="row mb-5" id="executiveSummarySection" style="display: none;">
+                    <div class="col-12">
+                        <div class="executive-summary-card animate-fadeInUp">
+                            <div class="summary-icon">
+                                <i class="fas fa-file-contract"></i>
+                            </div>
+                            <h3 class="mb-4">Resumen Ejecutivo</h3>
+                            <div class="summary-content" id="executiveSummaryContent">
+                                <!-- Summary content will be inserted here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Conclusions and Recommendations -->
+                <div class="row g-4 mb-5" id="conclusionsRecommendationsSection" style="display: none;">
+                    <div class="col-lg-6">
+                        <div class="conclusions-card animate-fadeInUp">
+                            <div class="card-header-conclusions">
+                                <div class="hypothesis-icon">
+                                    <i class="fas fa-lightbulb"></i>
+                                </div>
+                                <h3>Conclusiones Principales</h3>
+                            </div>
+                            <div class="conclusions-list" id="conclusionsList">
+                                <!-- Conclusions will be inserted here -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="recommendations-card animate-fadeInUp delay-1">
+                            <div class="card-header-recommendations">
+                                <div class="hypothesis-icon">
+                                    <i class="fas fa-tasks"></i>
+                                </div>
+                                <h3>Recomendaciones</h3>
+                            </div>
+                            <div class="recommendations-list" id="recommendationsList">
+                                <!-- Recommendations will be inserted here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Key Findings -->
+                <div class="row mb-5" id="keyFindingsSection" style="display: none;">
+                    <div class="col-12">
+                        <div class="key-findings-card animate-fadeInUp">
+                            <h3 class="text-center mb-4"><i class="fas fa-star text-primary me-2"></i>Hallazgos Clave
+                            </h3>
+                            <div class="row g-4" id="keyFindingsContent">
+                                <!-- Key findings will be inserted here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Limitations and Future Research -->
+                <div class="row g-4" id="limitationsFutureSection" style="display: none;">
+                    <div class="col-lg-6">
+                        <div class="limitations-card animate-fadeInUp">
+                            <h4 class="mb-4"><i class="fas fa-exclamation-circle text-warning me-2"></i>Limitaciones del
+                                Estudio</h4>
+                            <ul class="limitations-list" id="limitationsList">
+                                <!-- Limitations will be inserted here -->
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="future-research-card animate-fadeInUp delay-1">
+                            <h4 class="mb-4"><i class="fas fa-rocket text-info me-2"></i>Investigación Futura</h4>
+                            <ul class="future-list" id="futureResearchList">
+                                <!-- Future research suggestions will be inserted here -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Export Options -->
+                <div class="row mt-5">
+                    <div class="col-12">
+                        <div class="export-section animate-fadeInUp">
+                            <h3 class="text-center mb-4"><i class="fas fa-download text-primary me-2"></i>Exportar
+                                Resultados</h3>
+                            <p class="text-center text-secondary mb-4">Descarga el informe completo en tu formato
+                                preferido</p>
+                            <div class="export-buttons">
+                                <button class="btn-export pdf" id="exportPDF">
+                                    <i class="fas fa-file-pdf"></i>
+                                    <span>PDF</span>
+                                </button>
+                                <button class="btn-export excel" id="exportExcel">
+                                    <i class="fas fa-file-excel"></i>
+                                    <span>Excel</span>
+                                </button>
+                                <button class="btn-export word" id="exportWord">
+                                    <i class="fas fa-file-word"></i>
+                                    <span>Word</span>
+                                </button>
+                                <button class="btn-export print" id="printReport">
+                                    <i class="fas fa-print"></i>
+                                    <span>Imprimir</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="row">
+                        <div class="col-lg-4 mb-4">
+                            <h5 class="footer-title">
+                                <i class="fas fa-seedling me-2"></i>DCA Quinua Puno
+                            </h5>
+                            <p class="footer-text">
+                                Dashboard interactivo para el análisis estadístico de diseños completamente al azar
+                                aplicado al rendimiento de quinua en la región de Puno, Perú.
+                            </p>
+                            <div class="footer-social">
+                                <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                                <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                                <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 mb-4">
+                            <h5 class="footer-title">Enlaces Rápidos</h5>
+                            <ul class="footer-links">
+                                <li><a href="#context">Contexto</a></li>
+                                <li><a href="#theory">Teoría</a></li>
+                                <li><a href="#models">Modelos</a></li>
+                                <li><a href="#data">Datos</a></li>
+                                <li><a href="#analysis">Análisis</a></li>
+                                <li><a href="#visualization">Visualización</a></li>
+                                <li><a href="#conclusions">Conclusiones</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-lg-4 mb-4">
+                            <h5 class="footer-title">Tecnologías</h5>
+                            <p class="footer-tech">
+                                <span class="tech-badge">HTML5</span>
+                                <span class="tech-badge">CSS3</span>
+                                <span class="tech-badge">JavaScript</span>
+                                <span class="tech-badge">Bootstrap 5</span>
+                                <span class="tech-badge">Plotly.js</span>
+                                <span class="tech-badge">jStat</span>
+                            </p>
+                            <p class="footer-text mt-3">
+                                <i class="fas fa-graduation-cap me-2"></i>
+                                Proyecto académico - Estadística Aplicada
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <hr class="footer-divider">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p class="footer-copyright mb-0">
+                            &copy; 2025 Dashboard DCA Quinua. Todos los derechos reservados.
+                        </p>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <p class="footer-copyright mb-0">
+                            <i class="fas fa-map-marker-alt me-2"></i>Región de Puno, Perú
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Back to Top Button -->
+        <button class="back-to-top" id="backToTop">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+
+        <!-- Floating Controls -->
+        <div class="floating-controls">
+            <button class="floating-btn" id="darkModeToggle" title="Modo Oscuro">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button class="floating-btn" id="resetDashboard" title="Reiniciar Dashboard">
+                <i class="fas fa-redo"></i>
+            </button>
+            <button class="floating-btn" id="helpBtn" title="Ayuda">
+                <i class="fas fa-question"></i>
+            </button>
+        </div>
+
+        <!-- Bootstrap JS -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+        <!-- Custom JS -->
+        <script src="js/data-generator.js"></script>
+        <script src="js/models.js"></script>
+        <script src="js/statistics.js"></script>
+        <script src="js/anova-calculator.js"></script>
+        <script src="js/charts.js"></script>
+        <script src="js/interactions.js"></script>
+        <script src="js/main.js"></script>
+
+    </body>
+
+    </html>
+
+</artifact>
